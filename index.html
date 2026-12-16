@@ -1,0 +1,23 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="theme-color" content="#090b16"><meta name="description" content="A U BEATS — discover music across India.">
+  <link rel="manifest" href="manifest.webmanifest"><link rel="stylesheet" href="style.css">
+  <title>A U BEATS</title>
+</head>
+<body>
+<header class="topbar"><a class="brand" href="#"><span class="brandmark">♫</span> A U <b>MUSIC</b></a><span class="region">🇮🇳 INDIA</span></header>
+<main>
+  <section class="hero"><p class="eyebrow">YOUR SOUND. YOUR WORLD.</p><h1>Music for<br><span>every moment.</span></h1><p class="muted">Discover songs, build playlists and find your next favourite.</p>
+    <label class="search"><span>⌕</span><input id="search" placeholder="Search songs, artists or moods…" autocomplete="off"></label>
+  </section>
+  <section><div class="section-head"><h2>Explore moods</h2></div><div class="chips" id="moods">
+    <button class="chip active" data-mood="All">For you</button><button class="chip" data-mood="Bollywood">Bollywood</button><button class="chip" data-mood="Punjabi">Punjabi</button><button class="chip" data-mood="Haryanvi">Haryanvi</button><button class="chip" data-mood="Devotional">Devotional</button><button class="chip" data-mood="Indie">Indie</button>
+  </div></section>
+  <section><div class="section-head"><h2>Featured music</h2><span class="muted small" id="count">Demo catalogue</span></div><div class="track-list" id="tracks"></div></section>
+  <section class="note"><b>Coming next</b><p>Sign in, playlists, favourites, downloads and a licensed music catalogue.</p></section>
+</main>
+<footer class="player" id="player"><div class="now"><div class="cover" id="cover">♫</div><div><b id="now-title">Choose a track</b><small id="now-artist">A U BEATS</small></div></div><div class="controls"><button id="prev" aria-label="Previous">|◀</button><button id="play" class="play" aria-label="Play">▶</button><button id="next" aria-label="Next">▶|</button></div><div class="progress"><span id="time">0:00</span><input type="range" id="seek" min="0" max="100" value="0"><span id="duration">0:00</span></div><audio id="audio"></audio></footer>
+<script src="app.js"></script>
+</body></html>
