@@ -1,10 +1,1 @@
-{
-  "name": "A U Beats",
-  "short_name": "A U Beats",
-  "start_url": "./",
-  "display": "standalone",
-  "background_color": "#090b16",
-  "theme_color": "#090b16",
-  "description": "Discover music across India.",
-  "icons": []
-}
+{"name":"A U Beats","short_name":"A U Beats","start_url":"./","display":"standalone","background_color":"#090a17","theme_color":"#090a17","description":"Discover and share independent music."}

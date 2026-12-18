@@ -2,22 +2,31 @@
 <html lang="en">
 <head>
   <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-  <meta name="theme-color" content="#090b16"><meta name="description" content="A U BEATS — discover music across India.">
-  <link rel="manifest" href="manifest.webmanifest"><link rel="stylesheet" href="style.css">
-  <title>A U BEATS</title>
+  <meta name="theme-color" content="#090a17"><meta name="description" content="A U Beats — discover and share independent music.">
+  <title>A U Beats — Public Music Library</title><link rel="manifest" href="manifest.webmanifest"><link rel="stylesheet" href="style.css">
 </head>
 <body>
-<header class="topbar"><a class="brand" href="#"><span class="brandmark">♫</span> A U <b>MUSIC</b></a><span class="region">🇮🇳 INDIA</span></header>
-<main>
-  <section class="hero"><p class="eyebrow">YOUR SOUND. YOUR WORLD.</p><h1>Music for<br><span>every moment.</span></h1><p class="muted">Discover songs, build playlists and find your next favourite.</p>
-    <label class="search"><span>⌕</span><input id="search" placeholder="Search songs, artists or moods…" autocomplete="off"></label>
+<header class="topbar"><a class="brand" href="#top"><span>♫</span> A U <b>BEATS</b></a><span class="country">🇮🇳 INDIA</span></header>
+<main id="top">
+  <section class="hero"><p class="eyebrow">YOUR SOUND. YOUR WORLD.</p><h1>Music for<br><em>every moment.</em></h1><p class="sub">Discover independent sounds, share your music and find your next favourite.</p>
+    <label class="search">⌕ <input id="searchInput" placeholder="Search songs, artists or moods…" autocomplete="off"></label>
   </section>
-  <section><div class="section-head"><h2>Explore moods</h2></div><div class="chips" id="moods">
-    <button class="chip active" data-mood="All">For you</button><button class="chip" data-mood="Bollywood">Bollywood</button><button class="chip" data-mood="Punjabi">Punjabi</button><button class="chip" data-mood="Haryanvi">Haryanvi</button><button class="chip" data-mood="Devotional">Devotional</button><button class="chip" data-mood="Indie">Indie</button>
-  </div></section>
-  <section><div class="section-head"><h2>Featured music</h2><span class="muted small" id="count">Demo catalogue</span></div><div class="track-list" id="tracks"></div></section>
-  <section class="note"><b>Coming next</b><p>Sign in, playlists, favourites, downloads and a licensed music catalogue.</p></section>
+  <section class="section"><div class="section-head"><h2>Public music library</h2><span id="trackCount" class="muted">Loading…</span></div><div id="trackList" class="track-list"><p class="muted">Connect your music library to load tracks.</p></div></section>
+  <section class="section upload-panel"><div class="section-head"><div><p class="eyebrow">SHARE YOUR SOUND</p><h2>Upload a song</h2></div><span class="pill">PUBLIC</span></div>
+    <div id="authArea" class="auth-area"><p class="muted">Create an account or sign in to upload music.</p><div class="auth-grid"><input id="email" type="email" placeholder="Email address" autocomplete="email"><input id="password" type="password" placeholder="Password (min. 6 characters)" autocomplete="current-password"></div><div class="actions"><button id="signupBtn" class="secondary">Create account</button><button id="loginBtn">Sign in</button></div><p id="authMessage" class="hint" aria-live="polite"></p></div>
+    <div id="userArea" class="user-area" hidden><p id="userLabel" class="muted"></p><button id="logoutBtn" class="secondary small">Sign out</button></div>
+    <form id="uploadForm" class="upload-form" hidden>
+      <label>Song title<input id="songTitle" required maxlength="100" placeholder="e.g. Desert Sunrise"></label>
+      <label>Artist name<input id="artistName" required maxlength="80" placeholder="Your artist name"></label>
+      <label>Genre / mood<input id="genre" maxlength="40" placeholder="Indie, Punjabi, devotional…"></label>
+      <label>Audio file (MP3, M4A, WAV, OGG)<input id="audioFile" type="file" accept="audio/mpeg,audio/mp4,audio/wav,audio/ogg,audio/*" required></label>
+      <label class="check"><input id="rightsConfirm" type="checkbox" required> I own this recording or have permission to share it publicly. I understand other users can listen to it.</label>
+      <button id="uploadBtn" type="submit">Upload to Public Library</button><p id="uploadMessage" class="hint" aria-live="polite"></p>
+    </form>
+    <p class="fineprint">Only upload music you created or are authorized to distribute. Public uploads can be heard by anyone. Report or remove content that violates rights or safety rules.</p>
+  </section>
 </main>
-<footer class="player" id="player"><div class="now"><div class="cover" id="cover">♫</div><div><b id="now-title">Choose a track</b><small id="now-artist">A U BEATS</small></div></div><div class="controls"><button id="prev" aria-label="Previous">|◀</button><button id="play" class="play" aria-label="Play">▶</button><button id="next" aria-label="Next">▶|</button></div><div class="progress"><span id="time">0:00</span><input type="range" id="seek" min="0" max="100" value="0"><span id="duration">0:00</span></div><audio id="audio"></audio></footer>
-<script src="app.js"></script>
+<footer><span>♫ A U Beats</span><span>Made for music lovers in India</span></footer>
+<div class="player" id="player" hidden><div class="now-playing"><strong id="nowTitle">Choose a song</strong><span id="nowArtist">A U Beats</span></div><audio id="audioPlayer" controls preload="none"></audio></div>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script><script src="app.js"></script><script>if ('serviceWorker' in navigator) navigator.serviceWorker.register('./sw.js').catch(()=>{});</script>
 </body></html>
