@@ -1,6 +1,6 @@
 // Add your Supabase project URL and anon key after creating the backend.
-const SUPABASE_URL = 'PASTE_SUPABASE_PROJECT_URL_HERE';
-const SUPABASE_ANON_KEY = 'PASTE_SUPABASE_ANON_KEY_HERE';
+const SUPABASE_URL = 'https://crbuhxpxbigkwizjtgjq.supabase.co';
+const SUPABASE_ANON_KEY = 'sb_publishable_KWYUV_Ub1WhUn1FSXD6ItQ_1Qqh1tWQ';
 const BUCKET = 'public-music';
 const configured = SUPABASE_URL.startsWith('https://') && !SUPABASE_URL.includes('PASTE_') && !SUPABASE_ANON_KEY.includes('PASTE_');
 const $ = (id) => document.getElementById(id);
